@@ -3,42 +3,52 @@ const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 let activeOscillators = {};
 
 const pianoKeys = document.querySelectorAll(".piano-keys .key"),
-   volumeSlider = document.querySelector(".volume-slider input"),
    keysCheckbox = document.querySelector(".keys-checkbox input");
 
 let allKeys = [];
-let currentVolume = 0.5; // default volume
+let currentVolume = 0.2;
 
 const keyFrequencies = {
-  'a': 261.63, // C4
-  'w': 277.18, // C#4
-  's': 293.66, // D4
-  'e': 311.13, // D#4
-  'd': 329.63, // E4
-  'f': 349.23, // F4
-  't': 369.99, // F#4
-  'g': 392.00, // G4
-  'y': 415.30, // G#4
-  'h': 440.00, // A4
-  'u': 466.16, // A#4
-  'j': 493.88,  // B4
-  'k': 523.25, // C3
-  'o': 554.37,
-  'l': 587.33,
-  'p': 622.25,
-  ';': 659.26
+  'a': {freq: 261.63, pics: ['media/cyan/1.png', 'media/cyan/2.png','media/cyan/3.png','media/cyan/4.png','media/cyan/5.png','media/cyan/6.png']},
+  'w': { freq: 277.18, pics: ['media/purple/2.png','media/purple/3.png','media/purple/4.png','media/purple/5.png','media/purple/6.png'] }, 
+  's': { freq: 293.66, pics: [] },
+  'e': { freq: 311.13, pics: [] },
+  'd': { freq: 329.63, pics: [] },
+  'f': { freq: 349.23, pics: [] },
+  't': { freq: 369.99, pics: [] },
+  'g': { freq: 392.00, pics: [] },
+  'y': { freq: 415.30, pics: [] },
+  'h': { freq: 440.00, pics: [] },
+  'u': { freq: 466.16, pics: [] },
+  'j': { freq: 493.88, pics: [] },
+  'k': { freq: 523.25, pics: [] },
+  'o': { freq: 554.37, pics: [] },
+  'l': { freq: 587.33, pics: [] },
+  'p': { freq: 622.25, pics: [] },
+  ';': { freq: 659.26, pics: [] },
+  "'": { freq: 698.46, pics: [] },
+  '[': { freq: 739.99, pics: [] },
+  '#': { freq: 783.99, pics: [] }
 };
+
 allKeys = Object.keys(keyFrequencies);
 
 
 const startNote = (key) => {
-  if (!keyFrequencies[key] || activeOscillators[key]) return; // already playing
+  const data = keyFrequencies[key];
+  if (!data || activeOscillators[key]) return; // already playing
+
+  const randPic = data.pics[Math.floor(Math.random() * data.pics.length)];
+
+  const visuals = document.getElementById('splash');
+  visuals.style.backgroundImage = `url('${randPic}')`;
+  visuals.style.opacity = "1";
 
   const oscillator = audioContext.createOscillator();
   const gainNode = audioContext.createGain();
 
   oscillator.type = "sine";
-  oscillator.frequency.value = keyFrequencies[key];
+  oscillator.frequency.value = data.freq;
   gainNode.gain.value = currentVolume;
 
   oscillator.connect(gainNode);
@@ -51,14 +61,22 @@ const startNote = (key) => {
   // Visual effect
   const pressedKey = document.querySelector(`[data-key="${key}"]`);
   if (pressedKey) pressedKey.classList.add("active");
+
+
 };
 
 const stopNote = (key) => {
   const data = activeOscillators[key];
   if (!data) return;
 
+  const visuals = document.getElementById('splash');
+
+  visuals.style.opacity = "0";
+
+
   const { oscillator, gainNode } = data;
   const now = audioContext.currentTime;
+
 
   // Simple fade out
   gainNode.gain.setValueAtTime(gainNode.gain.value, now);
@@ -98,6 +116,7 @@ const showHideKeys = () => {
   );
 };
 
+keysCheckbox.addEventListener("click", showHideKeys);
 const container = document.getElementById('container');
 const canvas = document.getElementById('canvas1');
 canvas.width = window.innerWidth;
@@ -106,3 +125,13 @@ const ctx = canvas.getContext('2d')
 
 let audioSource;
 let analyser;
+
+// const cyanpics = [
+//   'url(media/cyan/1.png)',
+//   'url(media/cyan/2.png)',
+//   'url(media/cyan/3.png)',
+//   'url(media/cyan/4.png)',
+//   'url(media/cyan/5.png)',
+//   'url(media/cyan/6.png)'
+// ]
+
