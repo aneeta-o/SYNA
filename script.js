@@ -257,14 +257,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('modal'); 
   const btn = document.getElementById('btnclose');
 
-  btn.addEventListener("click", function() { 
-    modal.style.display = "none";
-  });
-  // if the close button is pressed the modal closes
-  window.onclick = function(event) { // lets the user click anywhere outside the modal to close it
-    if (event.target == modal) {
-      modal.style.display = "none";
-    }}
+  if (btn && modal) { // <--- The "Shield"
+    btn.addEventListener("click", function() { 
+      modal.classList.add("modal-fade");
+      setTimeout(() => {
+        modal.style.display = "none";
+        modal.classList.remove("modal-fade");
+      }, 2000);
+    });
+
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.classList.add("modal-fade");
+        setTimeout(() => {
+          modal.style.display = "none";
+          modal.classList.remove("modal-fade");
+        }, 2000);
+      }
+    };
+  }
 
   const audioContext = new (window.AudioContext || window.webkitAudioContext)();
   // allows audio to be processed on the page
