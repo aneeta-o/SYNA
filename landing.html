@@ -7,16 +7,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=VT323&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
 
     <title>SYNA</title>
 </head>
 <body>
+    <div id="modal">
+            <div id="modalbox">
+                <h1>WARNING</h1>
+                <div id="warning">
+                    <p>This simulation may cause headaches and eyestrain, and epilepsy in more sensitive cases. Please take caution when using the website!</p>
+                </div>
+                <div id="btndiv">
+                    <button  id="btnclose" class="btt">CLOSE</button>
+                </div>
+            </div>
+        </div>
     <div id="landing">   
          <h1 id="maintitle"> SYNA.</h1>
     </div>
 
     <button class="btt" onClick="document.location='piano.html'">ENTER</button>
     <button class="btt" onClick="document.location='about.html'" id="backbutton">ABOUT</button>
+
+
 
 
 <video class="fog" width="max" height="max" autoplay muted loop > 

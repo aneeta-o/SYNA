@@ -254,6 +254,18 @@
 document.addEventListener('DOMContentLoaded', () => { 
   // only loads nested content once the webpage is loaded to avoid lagging and other animation errors
 
+  const modal = document.getElementById('modal'); 
+  const btn = document.getElementById('btnclose');
+
+  btn.addEventListener("click", function() { 
+    modal.style.display = "none";
+  });
+  // if the close button is pressed the modal closes
+  window.onclick = function(event) { // lets the user click anywhere outside the modal to close it
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }}
+
   const audioContext = new (window.AudioContext || window.webkitAudioContext)();
   // allows audio to be processed on the page
 
