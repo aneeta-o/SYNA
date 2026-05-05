@@ -5,29 +5,31 @@
     <meta charset="utf-8">
     <title>SYNA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=VT323&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap">
-
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=VT323&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap">
     <link rel="stylesheet" href="style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   </head>
   <body>
+
     <div id="header">
       <h2 id="logo"> SYNA</h2>
-     
     </div> 
+
     <button class="btt" onClick="document.location='landing.html'" id="backbutton">HOME</button>
-    <div id="splashcontainer"></div>
 
-
-  <canvas id="canvas1"></canvas>
-    <div id="container">
-      
-      <video class="fog" width="max" height="max" autoplay muted loop > 
-<source src="media/test6.mp4" type="video/mp4">
-</video>
+    <div id="splashcontainer">
     </div>
+
+    <canvas id="canvas1"></canvas>
+
+    <div id="container">
+      <video class="fog" width="max" height="max" autoplay muted loop > 
+        <source src="media/bg.mp4" type="video/mp4">
+      </video>
+    </div>
+
     <div id="piano">
       <header>
         <div class="column keys-checkbox">
@@ -58,8 +60,8 @@
       </ul>
     </div>
     <div class="column switchcheckbox">    
-      <span class="btt" id="switchmode">SWITCH MODE</span><input type="checkbox"></div>
-
+      <span class="btt" id="switchmode">SWITCH MODE</span><input type="checkbox">
+    </div>
         <script type="module" src="https://cdn.jsdelivr.net/npm/@mojs/core"></script>
         <script src="script.js" defer></script>
   </body>

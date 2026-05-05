@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     "It's very had to talk about our experiences or how we are affected by it because it will almost always make us come off as trying to make ourselves out to be superior,  have special powers or are special and more important and even sometimes, come across as being pathological liars, and even crazy or delusional.." 
   ];
+  // particpant quotes from the research form
 
   const quoteColours = [
      '#00FFFF','#1BD62D' ,'#8C6817','#F7B34D' ,'#00960E' ,'#35FF48','#8D4300',
@@ -35,17 +36,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const div = document.createElement ('div');
     div.className = "fallingquotes";
     div.innerText = words;
+  // divs containing the quotes from the array
 
     const randomColour = quoteColours[Math.floor(Math.random() * quoteColours.length)];
     div.style.color = randomColour;
+    // each quote is a random colour
 
     const randomX = Math.floor(Math.random() * 80);
     const delay = index * 2;
-
     div.style.left = `${randomX}%`;
     div.style.animationDelay = `${delay}s`;
+  // the quotes fall from a random position on the x-axis and are staggered
 
     quoteDiv.appendChild(div)
-
+  // quotes are added to the divs that were created  
 });
 });
