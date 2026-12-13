@@ -1,6 +1,5 @@
 # SYNA
 
-# SYNA
 
 An interactive website that simulates synaesthesia, the "union of the senses", for people who don't experience it. Playing the on-screen piano (mouse or keyboard) turns each note into moving colour: circles or waves, depending on the mode. Built as my final year project for a BSc (Hons) Web Design and Development at the University of Roehampton.
 
