@@ -18,7 +18,7 @@ HTML, CSS, JavaScript, the Web Audio API, HTML canvas and mo.js.
 - The quotes page uses real responses from participants in my research.
 
 ## Run it locally
-Download or clone the repository and open `index.html` in a browser. For mo.js, run `npm install`.
+Download the repository and open `index.html` in a browser. An internet connection is needed for the fonts and the mo.js library.
 
 ## What's mine and what's adapted
 The full list of references is in my project report. In summary:
